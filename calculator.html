@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            display: flex;
+            justify-content: center;
+        }
+        .parent{
+            width: 260px;
+            height: 380px;
+            background-color: black;
+        }
+
+        .calculate{
+            width: 200px;
+            height: 40px;
+            background-color: chocolate;
+            position: relative;
+            text-align: right;
+            font-size: 30px;
+            margin: 30px;
+            color: white;
+        }
+
+        button{
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            margin-left: 10px;
+            background-color: rgb(245, 244, 247);
+        }
+        
+        
+    </style>
+</head>
+<body>
+    <div class="parent">
+        <div class="calculate" id="display">0</div>
+        <button onclick="clearDisplay()">C</button>
+        <button onclick="deleteLast()">X</button>
+        <button onclick="appendOperator(`%`)">%</button>
+        <button onclick="appendOperator(`/`)">/</button>
+        <button onclick="appendOperator(`*`)">*</button>
+        <button onclick="appendOperator(`+`)">+</button>
+        <button onclick="appendOperator(`-`)">-</button>
+        <button onclick="calculate()">=</button>
+        <button onclick="appendDecimal(`.`)">.</button>
+        <button onclick="appendNumber(`0`)">0</button>
+        <button onclick="appendNumber(`1`)">1</button>
+        <button onclick="appendNumber(`2`)">2</button>
+        <button onclick="appendNumber(`3`)">3</button>
+        <button onclick="appendNumber(`4`)">4</button>
+        <button onclick="appendNumber(`5`)">5</button>
+        <button onclick="appendNumber(`6`)">6</button>
+        <button onclick="appendNumber(`7`)">7</button>
+        <button onclick="appendNumber(`8`)">8</button>
+        <button onclick="appendNumber(`9`)">9</button>
+    </div>
+     <script>
+      let display = document.getElementById("display");
+
+      let currentInput = "";
+
+      let resultShown = false;
+      
+        function updateDisplay(content = currentInput) {
+        display.textContent = content;
+      }
+     
+
+      function appendNumber(number) {
+        if (resultShown) {
+          let currentInput = "";
+          let resultShown = false;
+        }
+        currentInput += number;
+        updateDisplay();
+      }
+
+      function appendOperator(operator) {
+        if (currentInput === "") return;
+        if (/[+\-*/%]$/.test(currentInput)) {
+          let currentInput = currentInput.slice(0, -1);
+        }
+        currentInput += operator;
+        resultShown = false;
+        updateDisplay();
+      }
+
+      function appendDecimal() {
+        let parts = currentInput.split(/[\+\-\*/%]/);
+        let last = parts[parts.length - 1];
+        if (!last.includes(".")) {
+          currentInput += ".";
+          updateDisplay();
+        }
+      }
+
+      function calculate() {
+        try{
+            let results = eval(currentInput);
+            updateDisplay(result);
+            currentInput = result.toString();
+            resultShown = true;
+        }
+        catch{
+            updateDisplay(`result`);
+            currentInput = "";
+        }
+      }
+
+      function deleteLast() {
+        currentInput = currentInput.slice(0, -1)
+        updateDisplay(currentInput || '0')
+      }
+
+      function clearDisplay() {
+        currentInput = "";
+        updateDisplay("0");
+      }
+
+    
+    </script>
+  </body>
+</html>
+</body>
+</html>
